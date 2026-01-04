@@ -23,5 +23,11 @@ for stock_code, count in month_counts.items():
 for row in rows_to_drop:
     monthly_sales=monthly_sales.drop(monthly_sales[monthly_sales["StockCode"]==row].index)
 
+monthly_sales=monthly_sales.groupby(["StockCode","YearMonth"]).agg({"Description":"first","Quantity":"sum","Revenue":"sum"}).reset_index()
+monthly_sales["UnitPrice"]=monthly_sales["Revenue"]/monthly_sales["Quantity"]
+
 monthly_sales.to_csv("data/processed/monthly_sales_with_revenue.csv", index=False)
 print("Monthly sales with revenue data saved to data/processed/monthly_sales_with_revenue.csv")
+
+monthly_sales.sort_values(["UnitPrice"], ascending=False, inplace=True)
+monthly_sales.to_csv("data/processed/monthly_sales_sorted_by_unitprice.csv", index=False)

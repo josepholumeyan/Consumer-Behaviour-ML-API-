@@ -101,7 +101,7 @@ def add_lag_features(df, group_col, date_col, lag_cols, n_lags):
     df=df.sort_values([group_col, date_col])
     for col in lag_cols:
         for lag in range(1, n_lags + 1):
-            df[f"{col}_t-{lag}"] = df.groupby(group_col)[col].shift(lag).fillna(0)
+            df[f"{col}_t_{lag}"] = df.groupby(group_col)[col].shift(lag).fillna(0)
     return df
 
 def add_average_features(df, group_col, avg_cols):

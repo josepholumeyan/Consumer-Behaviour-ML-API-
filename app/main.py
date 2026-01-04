@@ -18,7 +18,7 @@ except Exception as e:
 
 class QuantityFeatures(BaseModel):
     StockCode: str = Field(..., example="22879")
-    YearMonth: str = Field(..., example="7",description="Month of the year NOT Year and Month (1-12)")
+    Month: str = Field(..., example="7",description="Month of the year")
     Quantity_t_1: float = Field(..., example=50)
     Quantity_t_2: float = Field(..., example=45)
     UnitPrice: float = Field(..., example=20.5)
@@ -49,12 +49,14 @@ def make_prediction(pipeline: ModelPipeline, input_data: Union[QuantityFeatures,
         else:
             raise HTTPException(status_code=400, detail="Invalid input type")
         
-        rename_map = {f"Quantity_t_{i}": f"Quantity_t-{i}" for i in range(1, 3)}
-        rename_map.update({f"UnitPrice_t_{i}": f"UnitPrice_t-{i}" for i in range(1, 3)})
-        rename_map.update({f"Revenue_t_{i}": f"Revenue_t-{i}" for i in range(1, 3)})
-        df = df.rename(columns=rename_map)
+        # rename_map = {f"Quantity_t_{i}": f"Quantity_t-{i}" for i in range(1, 3)}
+        # rename_map.update({f"UnitPrice_t_{i}": f"UnitPrice_t-{i}" for i in range(1, 3)})
+        # rename_map.update({f"Revenue_t_{i}": f"Revenue_t-{i}" for i in range(1, 3)})
+        # df = df.rename(columns=rename_map)
 
         logger.info("df_before_validation: %s", df.describe())
+        pipeline.derive_features(df)
+        logger.info("df_after_features: %s", df.describe())
         validated_df = validate_input_data(
             df,
             expected_columns=pipeline.get_expected_columns(),

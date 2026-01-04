@@ -8,7 +8,7 @@ import xgboost as xgb
 monthly_sales=pd.read_csv("data/processed/monthly_sales_with_engineered_features.csv", encoding="latin1")
 preprocessor_Quantity = joblib.load("models/preprocessor_Quantity.pkl")
 monthly_sales=monthly_sales.drop(columns=["Description","Revenue"])
-monthly_sales["YearMonth"]= monthly_sales["YearMonth"].str[-2:]
+monthly_sales["Month"]= monthly_sales["YearMonth"].str[-2:]
 
 # spiltting features and targets
 X_Quantity = monthly_sales.drop(columns=["Quantity"])
